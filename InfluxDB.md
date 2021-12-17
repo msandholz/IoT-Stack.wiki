@@ -59,8 +59,6 @@ name query
 name: test
 name query
 ---- -----
->
-
 ```
 
 * Create Continuous Query
