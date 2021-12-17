@@ -10,13 +10,16 @@
 ## Database handling
 * Create database with: `> create database BREWERY`
 * Show all influx databases with:
-`> show databases`
-`name: databases`
-`name`
-`----`
-`DBONE`
-`_internal`
-`BREWERY   `
+```
+> show databases
+name: databases
+name
+----
+DBONE
+_internal
+BREWERY
+```
+   
 Delete database with: DROP DATABASE <dbname>
 Insert data to database:
 > USE BREWERY
