@@ -43,7 +43,7 @@ time                location temperature
 
 * Create Continuous Query
 
-* Delete Continuous Query `> DROP CONTINUOUS QUERY <name> ON <database>`
+* Delete Continuous Query `> DROP CONTINUOUS QUERY <continuous_query_name> ON <database_name>`
 
 
 ## Retention policy
