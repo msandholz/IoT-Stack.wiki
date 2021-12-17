@@ -1,6 +1,6 @@
 # Mosquitto MQTT-Broker
 
-## Python MQTT Client - Publish
+## Python MQTT Client
 * Install MQTT library: `pip install paho-mqtt`
 
 ### Python MQTT Client - Publish
@@ -44,5 +44,19 @@ client.on_message = on_message
 time.sleep(30)
 
 client.loop_start()
+
+```
+
+## ESP8266 C-Code
+* Install library
+
+### ESP8266 C-Code MQTT Client - Publish
+```
+
+
+```
+
+### ESP8266 C-Code MQTT Client - Subcribe
+```
 
 ```
