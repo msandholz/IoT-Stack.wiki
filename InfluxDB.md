@@ -72,11 +72,11 @@ END
 ```
 **Sample:**
 ```
-CREATE CONTINUOUS QUERY 5_min_samplerate on BREWERY
-BEGIN
-SELECT mean(value) INTO fermentation.rollup5m
-FROM fermentation
-GROUP BY time(5m), * 
+CREATE CONTINUOUS QUERY "5_min_samplerate" ON "BREWERY" 
+BEGIN 
+SELECT mean("value") INTO "mean_fermentation" 
+FROM "fermentation" 
+GROUP BY time(5m) 
 END
 ```
 
