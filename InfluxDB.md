@@ -39,11 +39,11 @@ time                location temperature
 ```
 
 ## Continuous Queries
-* Show Continuous Query
+* Show Continuous Query `> SHOW CONTINUOUS QUERIES`
 
 * Create Continuous Query
 
-* Delete Continuous Query
+* Delete Continuous Query `> DROP CONTINUOUS QUERY <name> ON <database>`
 
 
 ## Retention policy
