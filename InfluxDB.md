@@ -72,11 +72,11 @@ END
 ```
 **Sample:**
 ```
-CREATE CONTINUOUS QUERY <cq_name> on <database_name>
+CREATE CONTINUOUS QUERY 5_min_samplerate on BREWERY
 BEGIN
-SELECT <function>(<stuff>) INTO <destination_measurement>
-FROM <source_measurement>
-GROUP BY time(<interval>),[tags] 
+SELECT mean(value) INTO fermentation.rollup5m
+FROM fermentation
+GROUP BY time(5m), * 
 END
 ```
 
