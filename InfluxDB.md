@@ -62,6 +62,24 @@ name query
 ```
 
 * Create Continuous Query
+```
+CREATE CONTINUOUS QUERY <cq_name> on <database_name>
+BEGIN
+SELECT <function>(<stuff>) INTO <destination_measurement>
+FROM <source_measurement>
+GROUP BY time(<interval>),[tags] 
+END
+```
+**Sample:**
+```
+CREATE CONTINUOUS QUERY <cq_name> on <database_name>
+BEGIN
+SELECT <function>(<stuff>) INTO <destination_measurement>
+FROM <source_measurement>
+GROUP BY time(<interval>),[tags] 
+END
+```
+
 
 * Delete Continuous Query `> DROP CONTINUOUS QUERY <continuous_query_name> ON <database_name>`
 
