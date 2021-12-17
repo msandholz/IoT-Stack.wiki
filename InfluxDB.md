@@ -1,4 +1,7 @@
 # InfluxDB
+## General information
+https://docs.influxdata.com/influxdb/v1.8/introduction/get-started/
+
 ##  Get into influx CLI
 * Run bash in influxdb container: `docker exec -it influxdb bash`
 * Then start the influxdb shell with: `influx`
