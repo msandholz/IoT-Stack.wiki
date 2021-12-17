@@ -39,6 +39,7 @@ time                location temperature
 ```
 
 ## Continuous Queries
+* Info: https://docs.influxdata.com/influxdb/v1.8/query_language/continuous_queries/
 * Show Continuous Query `> SHOW CONTINUOUS QUERIES`
 
 * Create Continuous Query
@@ -47,6 +48,7 @@ time                location temperature
 
 
 ## Retention policy
+* Info: https://docs.influxdata.com/influxdb/v1.8/query_language/manage-database/
 * Show Retention Policy `> SHOW RETENTION POLICIES`
 
 * Create Retention Policy
