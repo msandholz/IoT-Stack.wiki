@@ -50,6 +50,15 @@ time                location temperature
 ## Retention policy
 * Info: https://docs.influxdata.com/influxdb/v1.8/query_language/manage-database/
 * Show Retention Policy `> SHOW RETENTION POLICIES`
+* Sample:
+```
+> use BREWERY
+Using database BREWERY
+> SHOW RETENTION POLICIES
+name    duration shardGroupDuration replicaN default
+----    -------- ------------------ -------- -------
+autogen 0s       168h0m0s           1        true
+```
 
 * Create Retention Policy
 
