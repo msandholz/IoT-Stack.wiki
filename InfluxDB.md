@@ -7,16 +7,16 @@
 * Log into influx `>auth / username: / password: xxx`
 * Change Password with: `> SET PASSWORD FOR <user> = <'PASSWORD'>`
 
-
-Create database with: > create database BREWERY
-Show all influx databases with:
-> show databases
-name: databases
-name
-----
-DBONE
-_internal
-BREWERY   
+## Database handling
+* Create database with: `> create database BREWERY`
+* Show all influx databases with:
+`> show databases`
+`name: databases`
+`name`
+`----`
+`DBONE`
+`_internal`
+`BREWERY   `
 Delete database with: DROP DATABASE <dbname>
 Insert data to database:
 > USE BREWERY
