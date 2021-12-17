@@ -47,3 +47,8 @@ time                location temperature
 
 
 ## Retention policy
+* Show Retention Policy `> SHOW RETENTION POLICIES`
+
+* Create Retention Policy
+
+* Delete Retention Policy `> DROP RETENTION POLICY <retention_policy_name> ON <database_name>`
