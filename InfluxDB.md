@@ -7,7 +7,7 @@
 * Log into influx `>auth / username: / password: xxx`
 * Change Password with: `> SET PASSWORD FOR <user> = <'PASSWORD'>`
 
-## Database handling
+## Create Database
 * Create database with: `> create database BREWERY`
 * Show all influx databases with:
 ```
@@ -19,9 +19,11 @@ DBONE
 _internal
 BREWERY
 ```
-   
-Delete database with: DROP DATABASE <dbname>
-Insert data to database:
+
+## Delete Database
+* Delete database with: `> DROP DATABASE <dbname>`
+* Insert data to database:
+```
 > USE BREWERY
 Using database BREWERY
 > INSERT fermentation,location=albaum temperature=20
@@ -30,3 +32,4 @@ name: fermentation
 time                location temperature
 ----                -------- -----------
 1639416358939314220 albaum   20
+```
