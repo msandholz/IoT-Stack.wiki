@@ -76,7 +76,7 @@ CREATE CONTINUOUS QUERY "5_min_samplerate" ON "BREWERY"
 BEGIN 
 SELECT mean("value") as mean_temp, distinct("topic") as topic INTO "mean_fermentation" 
 FROM "fermentation" 
-GROUP BY time(5m) 
+GROUP BY time(1m) 
 END
 ```
 
