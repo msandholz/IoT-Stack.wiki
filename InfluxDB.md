@@ -41,6 +41,27 @@ time                location temperature
 ## Continuous Queries
 * Info: https://docs.influxdata.com/influxdb/v1.8/query_language/continuous_queries/
 * Show Continuous Query `> SHOW CONTINUOUS QUERIES`
+* Sample:
+```
+> SHOW CONTINUOUS QUERIES
+name: DBONE
+name query
+---- -----
+
+name: _internal
+name query
+---- -----
+
+name: BREWERY
+name query
+---- -----
+
+name: test
+name query
+---- -----
+>
+
+```
 
 * Create Continuous Query
 
