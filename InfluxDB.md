@@ -70,7 +70,7 @@ FROM <source_measurement>
 GROUP BY time(<interval>),[tags] 
 END
 ```
-**Sample:**
+**Sample 1:**
 ```
 CREATE CONTINUOUS QUERY "5_min_samplerate" ON "BREWERY" 
 BEGIN 
@@ -88,6 +88,27 @@ time                mean
 ----                ----
 1639750800000000000 17
 ```
+
+**Sample 2:**
+```
+CREATE CONTINUOUS QUERY "5_min_samplerate" ON "BREWERY" 
+BEGIN 
+SELECT mean(*) INTO "mean_fermentation" 
+FROM "fermentation" 
+GROUP BY time(5m) 
+END
+```
+
+```
+SELECT * FROM mean_fermentation
+
+name: mean_fermentation
+time                mean
+----                ----
+1639750800000000000 17
+```
+
+
 
 
 * Delete Continuous Query `> DROP CONTINUOUS QUERY <continuous_query_name> ON <database_name>`
