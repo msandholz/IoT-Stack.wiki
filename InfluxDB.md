@@ -24,7 +24,7 @@ BREWERY
 ```
 * Delete database with: `> DROP DATABASE <dbname>`
 
-## Instert data into Database
+## Insert data into Database
 
 * Insert and show data to database:
 ```
@@ -37,3 +37,13 @@ time                location temperature
 ----                -------- -----------
 1639416358939314220 albaum   20
 ```
+
+## Continuous Queries
+* Show Continuous Query
+
+* Create Continuous Query
+
+* Delete Continuous Query
+
+
+## Retention policy
