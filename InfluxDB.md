@@ -72,9 +72,9 @@ END
 ```
 **Sample 1:**
 ```
-CREATE CONTINUOUS QUERY "5_min_samplerate" ON "BREWERY" 
+CREATE CONTINUOUS QUERY "1_min_samplerate" ON "BREWERY" 
 BEGIN 
-SELECT mean("value") as mean_temp, distinct("topic") as topic INTO "mean_fermentation" 
+SELECT mean(*) INTO "mean_fermentation" 
 FROM "fermentation" 
 GROUP BY time(1m) 
 END
@@ -91,11 +91,10 @@ time                mean
 
 **Sample 2:**
 ```
-CREATE CONTINUOUS QUERY "5_min_samplerate" ON "BREWERY" 
-BEGIN 
-SELECT mean(*) INTO "mean_fermentation" 
-FROM "fermentation" 
-GROUP BY time(5m) 
+CREATE CONTINUOUS QUERY "cq_basic_br" ON "BREWERY" 
+BEGIN
+SELECT mean(*) INTO "mean_fermentation" "."autogen".:MEASUREMENT 
+FROM /.*/ GROUP BY time(1m),*
 END
 ```
 
