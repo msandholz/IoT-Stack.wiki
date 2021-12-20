@@ -98,7 +98,7 @@ time                mean
 ```
 CREATE CONTINUOUS QUERY "cq_basic_br" ON "BREWERY" 
 BEGIN
-SELECT mean(*) INTO "mean_fermentation" "."autogen".:MEASUREMENT 
+SELECT mean(*) INTO "mean_fermentation"."autogen".:MEASUREMENT 
 FROM /.*/ GROUP BY time(1m),*
 END
 ```
