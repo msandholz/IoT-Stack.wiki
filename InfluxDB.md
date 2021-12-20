@@ -11,10 +11,14 @@ https://docs.influxdata.com/influxdb/v1.8/introduction/get-started/
 * Change Password with: `> SET PASSWORD FOR <user> = <'PASSWORD'>`
 
 ## Create / delete Database
-* Create database with: `> create database BREWERY`
+* Create database with: `> CREATE DATABASE <database_name>`
+
+  **SAMPLE 1:** `> CREATE DATABASE BREWERY`
+  **SAMPLE 2:** `> CREATE DATABASE "BREWERY" WITH DURATION 30d REPLICATION 1`
+
 * Show all influx databases with:
 ```
-> show databases
+> SHOW DATABASES
 name: databases
 name
 ----
