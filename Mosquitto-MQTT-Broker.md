@@ -48,7 +48,7 @@ client.loop_start()
 ```
 
 ## ESP8266 C-Code
-* In Arduino IDE: Werkzeuge -> Bibliotheksverwalter -> Arduino MQTT
+* In Arduino IDE: Werkzeuge -> Bibliotheksverwalter -> EspMQTTClient
 
 ### ESP8266 C-Code MQTT Client - Publish
 ```
