@@ -95,7 +95,6 @@ void setup() {
   
   if(!client.connected()) {
     while (!client.connected()) {
-      //client.connect(HOSTNAME.c_str());
       client.connect(HOSTNAME.c_str());
       delay(100);
       if(debug){Serial.print(".");}
