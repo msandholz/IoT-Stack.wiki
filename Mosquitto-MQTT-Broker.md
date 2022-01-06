@@ -61,7 +61,6 @@ const char* SSID = "....";            // Enter SSID here
 const char* PASSWORD = "....";        // Enter Password here
 String HOSTNAME = "ESP-MQTT";         // Enter Hostname here
 const char* MQTT_SERVER = "....";     // Enter MQTT Broker here
-String MQTT_TOPIC = "test";           // Enter MQTT TOPIC here
 StaticJsonDocument<256> doc;
 char json_msg[128];
 
@@ -112,7 +111,7 @@ void setup() {
   doc["bottom_temp"] = 40;
   int msg_size = serializeJson(doc, json_msg);
    
-  client.publish(MQTT_TOPIC, json_msg, msg_size);
+  client.publish("test", json_msg, msg_size);
 }
 
 void loop() { 
