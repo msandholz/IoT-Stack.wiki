@@ -1,4 +1,4 @@
-# Mosquitto MQTT-Broker
+``# Mosquitto MQTT-Broker
 
 ## Python MQTT Client
 * Install MQTT library: `pip install paho-mqtt`
@@ -52,75 +52,75 @@ client.loop_start()
 
 ### ESP8266 C-Code MQTT Client - Publish
 ```
-#include <ESP8266WiFi.h>
-#include <ArduinoJson.h>
-#include <PubSubClient.h>
+`#include <ESP8266WiFi.h>`
+`#include <ArduinoJson.h>`
+`#include <PubSubClient.h>`
 
-boolean debug = true; 
-const char* SSID = "....";                      // Enter SSID here
-const char* PASSWORD = "....";  // Enter Password here
-String HOSTNAME = "ESP-MQTT";                   // Enter Hostname here
-const char* MQTT_SERVER = "....";     // Enter MQTT Broker here
-DynamicJsonDocument doc(1024);
-char json_msg[128];
+`boolean debug = true; `
+`const char* SSID = "....";                      // Enter SSID here`
+`const char* PASSWORD = "....";  // Enter Password here`
+`String HOSTNAME = "ESP-MQTT";                   // Enter Hostname here`
+`const char* MQTT_SERVER = "....";     // Enter MQTT Broker here`
+`DynamicJsonDocument doc(1024);`
+`char json_msg[128];`
 
-WiFiClient espClient;
-PubSubClient client(espClient);
-
-
-void setup() {
-  Serial.begin(9600);
-  pinMode(LED_BUILTIN, OUTPUT);
+`WiFiClient espClient;`
+`PubSubClient client(espClient);`
 
 
-  // setup WiFi-connection
-  WiFi.begin(SSID, PASSWORD);
-  WiFi.hostname(HOSTNAME);
-  WiFi.mode(WIFI_STA);
+`void setup() {`
+  `Serial.begin(9600);`
+  `pinMode(LED_BUILTIN, OUTPUT);`
+
+
+  `// setup WiFi-connection`
+  `WiFi.begin(SSID, PASSWORD);`
+  `WiFi.hostname(HOSTNAME);`
+  `WiFi.mode(WIFI_STA);`
   
-  if(debug){Serial.print("Connecting to WiFi");}
-  while (WiFi.status() != WL_CONNECTED) {
-    delay(100);
-    if(debug){Serial.print(".");}
-  } 
-  if(debug){
-    Serial.print("\nWiFi connected! Local IP:");
-    Serial.println(WiFi.localIP());  
-  }
+  `if(debug){Serial.print("Connecting to WiFi");}`
+  `while (WiFi.status() != WL_CONNECTED) {`
+    `delay(100);`
+    `if(debug){Serial.print(".");}`
+  `} `
+  `if(debug){`
+    `Serial.print("\nWiFi connected! Local IP:");`
+    `Serial.println(WiFi.localIP());  `
+  `}`
 
 
-  // setup MQTT communication 
-  if(debug){Serial.print("Connecting to MQTT Broker");}
-  client.setServer(MQTT_SERVER, 1883);
+  `// setup MQTT communication `
+  `if(debug){Serial.print("Connecting to MQTT Broker");}`
+  `client.setServer(MQTT_SERVER, 1883);`
   
-  if(!client.connected()) {
-    while (!client.connected()) {
-      //client.connect(HOSTNAME.c_str());
-      client.connect(HOSTNAME.c_str());
-      delay(100);
-      if(debug){Serial.print(".");}
-    }
-  }
-  if(debug){Serial.println(HOSTNAME.c_str());}
+  `if(!client.connected()) {`
+    `while (!client.connected()) {`
+      `//client.connect(HOSTNAME.c_str());`
+      `client.connect(HOSTNAME.c_str());`
+      `delay(100);`
+      `if(debug){Serial.print(".");}`
+    `}`
+  `}`
+  `if(debug){Serial.println(HOSTNAME.c_str());}`
 
-  client.loop();
+  `client.loop();`
 
 
-  // build JSON object
-  doc["topic"] = "Test_4";
-  doc["cool_heat"] = 1;
-  doc["top_temp"] = 49;
-  doc["bottom_temp"] = 40;
-  int msg_size = serializeJson(doc, json_msg);
+  `// build JSON object`
+  `doc["topic"] = "Test_4";`
+  `doc["cool_heat"] = 1;`
+  `doc["top_temp"] = 49;`
+  `doc["bottom_temp"] = 40;`
+  `int msg_size = serializeJson(doc, json_msg);`
    
-  client.publish("test", json_msg, msg_size);
-}
+  `client.publish("test", json_msg, msg_size);`
+`}`
 
-void loop() {
+`void loop() {`
    
-  // put your main code here, to run repeatedly:
+  `// put your main code here, to run repeatedly:`
 
-}
+`}`
 ```
 
 ### ESP8266 C-Code MQTT Client - Subcribe
