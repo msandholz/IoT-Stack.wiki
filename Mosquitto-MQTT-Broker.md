@@ -105,7 +105,7 @@ void setup() {
 
 
   // build JSON object
-  doc["topic"] = "Test_4";
+  doc["sender"] = "Test_4";
   doc["cool_heat"] = 1;
   doc["top_temp"] = 49;
   doc["bottom_temp"] = 40;
