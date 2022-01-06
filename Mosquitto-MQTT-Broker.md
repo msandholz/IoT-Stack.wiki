@@ -120,17 +120,17 @@ void loop() {
 }
 ```
 
-### ESP8266 C-Code MQTT Client - Subcribe
+### ESP8266 C-Code MQTT Client - Subscribe
 ```
 #include <ESP8266WiFi.h>
 #include <ArduinoJson.h>
 #include <PubSubClient.h>
 
 boolean debug = true; 
-const char* SSID = "WLAN";                      // Enter SSID here
-const char* PASSWORD = "74696325262072177928";  // Enter Password here
-String HOSTNAME = "ESP-MQTT";                   // Enter Hostname here
-const char* MQTT_SERVER = "192.168.178.71";     // Enter MQTT Broker here
+const char* SSID = "....";            // Enter SSID here
+const char* PASSWORD = "....";        // Enter Password here
+String HOSTNAME = "ESP-MQTT";         // Enter Hostname here
+const char* MQTT_SERVER = "....";     // Enter MQTT Broker here
 
 WiFiClient espClient;
 PubSubClient client(espClient);
