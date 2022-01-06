@@ -122,5 +122,89 @@ void loop() {
 
 ### ESP8266 C-Code MQTT Client - Subcribe
 ```
+#include <ESP8266WiFi.h>
+#include <ArduinoJson.h>
+#include <PubSubClient.h>
 
+boolean debug = true; 
+const char* SSID = "WLAN";                      // Enter SSID here
+const char* PASSWORD = "74696325262072177928";  // Enter Password here
+String HOSTNAME = "ESP-MQTT";                   // Enter Hostname here
+const char* MQTT_SERVER = "192.168.178.71";     // Enter MQTT Broker here
+
+WiFiClient espClient;
+PubSubClient client(espClient);
+
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(LED_BUILTIN, OUTPUT);
+
+
+  // setup WiFi-connection
+  WiFi.begin(SSID, PASSWORD);
+  WiFi.hostname(HOSTNAME);
+  WiFi.mode(WIFI_STA);
+  
+  if(debug){Serial.print("Connecting to WiFi");}
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(100);
+    if(debug){Serial.print(".");}
+  } 
+  if(debug){
+    Serial.print("connected! Local IP:");
+    Serial.println(WiFi.localIP());  
+  }
+
+
+  // setup MQTT communication 
+  client.setServer(MQTT_SERVER, 1883);
+  client.setCallback(callback);
+}
+
+void loop() {
+ 
+  if(!client.connected()) {
+    if(debug){Serial.print("Connecting to MQTT Broker");}
+    while (!client.connected()) {
+      client.connect(HOSTNAME.c_str());
+      client.subscribe("test");
+      delay(100);
+      if(debug){Serial.print(".");}
+      }
+    if(debug){Serial.println("connected!");}
+  }
+  client.loop(); 
+  
+}
+
+
+void callback(char* topic, byte* payload, unsigned int length) {
+    
+  StaticJsonDocument<256> doc;
+  DeserializationError err = deserializeJson(doc, payload, length);
+
+  if (err) {
+    Serial.print("ERROR: ");
+    Serial.println(err.c_str());
+    return;
+  }
+  
+  const char* msg_topic = doc["topic"];
+  long cool_heat = doc["cool_heat"];
+  long top_temp = doc["top_temp"];
+  long bottom_temp = doc["bottom_temp"];
+
+  Serial.println(msg_topic);
+  Serial.println(cool_heat);
+  Serial.println(top_temp);
+  Serial.println(bottom_temp);
+    
+  //String json_msg;
+  //for (byte i = 0; i < length; i++) {
+  //      char tmp = char(payload[i]);
+  //      json_msg += tmp;
+  //  }
+  //Serial.println(json_msg);    
+}
 ```
