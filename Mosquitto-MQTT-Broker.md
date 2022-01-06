@@ -84,24 +84,23 @@ void setup() {
     if(debug){Serial.print(".");}
   } 
   if(debug){
-    Serial.print("\nWiFi connected! Local IP:");
+    Serial.print("connected! Local IP:");
     Serial.println(WiFi.localIP());
   }
 
 
   // setup MQTT communication 
-  if(debug){Serial.print("Connecting to MQTT Broker");}
   client.setServer(MQTT_SERVER, 1883);
   
   if(!client.connected()) {
+    if(debug){Serial.print("Connecting to MQTT Broker");}
     while (!client.connected()) {
       client.connect(HOSTNAME.c_str());
       delay(100);
       if(debug){Serial.print(".");}
-    }
+      }
+    if(debug){Serial.println("connected!");}
   }
-  if(debug){Serial.println(HOSTNAME.c_str());}
-
   client.loop();
 
 
@@ -116,7 +115,9 @@ void setup() {
 }
 
 void loop() { 
+
   // put your main code here, to run repeatedly:
+
 }
 ```
 
