@@ -16,7 +16,7 @@ client = mqtt.Client("Test_3")
 client.connect(mqttBroker)
 
 randNumber = uniform(20.0, 21.0)
-msg = json.dumps({'activity':'none', 'topic':'Test_3', 'value':randNumber})
+msg = json.dumps({'activity':'none', 'sender':'Test_3', 'value':randNumber})
 client.publish("test",msg)
 
 print("Hallo" + msg)
@@ -191,7 +191,7 @@ void callback(char* topic, byte* payload, unsigned int length) {
     return;
   }
   
-  const char* msg_topic = doc["topic"];
+  const char* msg_topic = doc["sender"];
   long cool_heat = doc["cool_heat"];
   long top_temp = doc["top_temp"];
   long bottom_temp = doc["bottom_temp"];
