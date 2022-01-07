@@ -4,6 +4,7 @@
 Simple sunset and sunrise time calculation python library.
 
 Installation: `pip3 install suntime`
+
 Test Library:
 ```
 import datetime
