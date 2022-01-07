@@ -5,7 +5,7 @@
 
 ### Python MQTT Client - Publish
 **Sample:**
-```
+```python
 import paho.mqtt.client as mqtt
 from random import randrange, uniform
 import time
@@ -25,7 +25,7 @@ print("Hallo" + msg)
 
 ### Python MQTT Client - Subscribe
 **Sample:**
-```
+```python
 import paho.mqtt.client as mqtt
 import time
 import json.encoder
@@ -51,7 +51,7 @@ client.loop_start()
 * In Arduino IDE: Werkzeuge -> Bibliotheksverwalter -> EspMQTTClient
 
 ### ESP8266 C-Code MQTT Client - Publish
-```
+```c
 #include <ESP8266WiFi.h>
 #include <ArduinoJson.h>
 #include <PubSubClient.h>
@@ -122,7 +122,7 @@ void loop() {
 ```
 
 ### ESP8266 C-Code MQTT Client - Subscribe
-```
+```c
 #include <ESP8266WiFi.h>
 #include <ArduinoJson.h>
 #include <PubSubClient.h>
