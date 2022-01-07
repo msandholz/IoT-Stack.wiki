@@ -18,9 +18,18 @@ sun = Sun(latitude, longitude)
 # Get today's sunrise and sunset in UTC
 today_sr = sun.get_sunrise_time().astimezone()
 today_ss = sun.get_sunset_time().astimezone()
-currTimeStamp = datetime.now().astimezone()
+curr_time = datetime.now().astimezone()
 print('Today at Albaum the sun raised at {} and get down at {}. Current time is: {}'.
-      format(today_sr.strftime('%H:%M'), today_ss.strftime('%H:%M %Z'), currTimeStamp.strftime('%H:%M %Z')))
+      format(today_sr.strftime('%H:%M'), today_ss.strftime('%H:%M %Z'), curr_time.strftime('%H:%M %Z')))
+
+ts_today_sr = int(today_sr.timestamp())
+ts_today_ss = int(today_ss.timestamp())
+ts_curr_time = int(curr_time.timestamp())
+
+if (ts_curr_time > ts_today_sr and ts_curr_time < ts_today_ss):
+    print('> Current time {} is INSIDE daylight (sunrise: {} // sunset: {})!'. format(ts_curr_time, ts_today_sr, ts_today_ss))
+else:
+    print('> Current time {} is OUTSIDE daylight (sunrise: {} // sunset: {})!'. format(ts_curr_time, ts_today_sr, ts_today_ss))
 
 
 ```
