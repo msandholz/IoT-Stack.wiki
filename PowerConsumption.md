@@ -3,7 +3,7 @@
 ### 1. Install and test python Suntime library
 Simple sunset and sunrise time calculation python library.
 
-Installation: `pip3 install suntime`
+Installation: `linux pip3 install suntime`
 
 Test Library:
 ```python
