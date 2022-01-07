@@ -43,7 +43,7 @@ Today at Albaum the sun raised at 08:30 and get down at 16:38 Mitteleuropäische
 
 ### 2. Install and test Scheduler
 
-Installation: `pip3 install scheduler`
+Installation: `pip3 install schedule`
 
 Test Library:
 ```python
