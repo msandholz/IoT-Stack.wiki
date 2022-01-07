@@ -18,7 +18,11 @@ sun = Sun(latitude, longitude)
 # Get today's sunrise and sunset in UTC
 today_sr = sun.get_sunrise_time().astimezone()
 today_ss = sun.get_sunset_time().astimezone()
-print('Today at Albaum the sun raised at {} and get down at {}'.format(today_sr.strftime('%H:%M'), today_ss.strftime('%H:%M %Z')))
+currTimeStamp = datetime.now().astimezone()
+print('Today at Albaum the sun raised at {} and get down at {}. Current time is: {}'.
+      format(today_sr.strftime('%H:%M'), today_ss.strftime('%H:%M %Z'), currTimeStamp.strftime('%H:%M %Z')))
+
+
 ```
 
 
