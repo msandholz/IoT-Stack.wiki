@@ -49,9 +49,11 @@ Test Library:
 ```python
 import schedule
 import time
+from datetime import datetime, timezone
 
 def job():
-    print("I'm working...")
+    curr_time = datetime.now().astimezone()
+    print("I'm working...{}".format(curr_time.strftime('%H:%M:%S %Z')))
 
 schedule.every(1).minutes.do(job)
 schedule.every().hour.do(job)
