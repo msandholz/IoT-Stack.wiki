@@ -34,5 +34,11 @@ else:
 
 ```
 
+Output:
+```
+Today at Albaum the sun raised at 08:30 and get down at 16:38 Mitteleuropäische Zeit. Current time is: 11:39 Mitteleuropäische Zeit
+> Current time 1641551995 is INSIDE daylight (sunrise: 1641540600 // sunset: 1641569880)!
+```
+
 
 ### 2. 
