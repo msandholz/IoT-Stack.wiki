@@ -6,7 +6,7 @@ Simple sunset and sunrise time calculation python library.
 Installation: `pip3 install suntime`
 
 Test Library:
-```
+```python
 from datetime import datetime, timezone
 from suntime import Sun, SunTimeException
 
