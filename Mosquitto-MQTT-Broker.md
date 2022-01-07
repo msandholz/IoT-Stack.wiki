@@ -1,4 +1,4 @@
-``# Mosquitto MQTT-Broker
+# Mosquitto MQTT-Broker
 
 ## Python MQTT Client
 * Install MQTT library: `pip install paho-mqtt`
