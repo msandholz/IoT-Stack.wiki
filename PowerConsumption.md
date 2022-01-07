@@ -7,7 +7,7 @@ Installation: `pip3 install suntime`
 
 Test Library:
 ```
-import datetime
+from datetime import datetime, timezone
 from suntime import Sun, SunTimeException
 
 latitude = 51.058132448003946
@@ -16,10 +16,9 @@ longitude = 8.11301916334668
 sun = Sun(latitude, longitude)
 
 # Get today's sunrise and sunset in UTC
-today_sr = sun.get_sunrise_time()
-today_ss = sun.get_sunset_time()
-print('Today at Warsaw the sun raised at {} and get down at {} UTC'.
-      format(today_sr.strftime('%H:%M'), today_ss.strftime('%H:%M')))
+today_sr = sun.get_sunrise_time().astimezone()
+today_ss = sun.get_sunset_time().astimezone()
+print('Today at Albaum the sun raised at {} and get down at {}'.format(today_sr.strftime('%H:%M'), today_ss.strftime('%H:%M %Z')))
 ```
 
 
