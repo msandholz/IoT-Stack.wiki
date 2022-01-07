@@ -3,7 +3,7 @@
 ### 1. Install and test python Suntime library
 Simple sunset and sunrise time calculation python library.
 
-Installation: ```linux pip3 install suntime```
+Installation: `pip3 install suntime`
 
 Test Library:
 ```python
@@ -41,4 +41,13 @@ Today at Albaum the sun raised at 08:30 and get down at 16:38 Mitteleuropäische
 ```
 
 
-### 2. 
+### 2. Install and test Scheduler
+
+Installation: `pip3 install scheduler`
+
+Test Library:
+```python
+
+
+
+```
