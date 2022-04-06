@@ -29,6 +29,25 @@ BREWERY
 ```
 * Delete database with: `> DROP DATABASE <dbname>`
 
+
+## Show measurements (tables)
+```
+> USE <database>
+> SHOW MEASUREMENTS
+name: measurements
+name
+----
+RSSI
+battery
+gravity
+iSpindel
+interval
+temp_units
+temperature
+test
+tilt
+```
+
 ## Insert data into Database
 
 * Insert and show data to database:
