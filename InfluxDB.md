@@ -60,6 +60,12 @@ iSpindel
 interval
 ```
 
+Delete data series
+```
+> USE <database>
+> DROP SERIES FROM /.*/
+```
+
 ```
 > USE <database>
 > SHOW FIELD KEYS
