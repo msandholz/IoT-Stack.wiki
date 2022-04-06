@@ -47,6 +47,37 @@ temperature
 test
 tilt
 ```
+## Show series & Show field keys
+```
+> USE <database>
+> SHOW SERIES
+key
+---
+RSSI
+battery
+gravity
+iSpindel
+interval
+```
+
+```
+> USE <database>
+> SHOW FIELD KEYS
+name: RSSI
+fieldKey fieldType
+-------- ---------
+key      string
+sender   string
+value    string
+
+name: battery
+fieldKey fieldType
+-------- ---------
+key      string
+sender   string
+value    string
+```
+
 
 ## Insert data into Database
 
