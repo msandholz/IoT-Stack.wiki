@@ -60,11 +60,7 @@ iSpindel
 interval
 ```
 
-Delete data series
-```
-> USE <database>
-> DROP SERIES FROM /.*/
-```
+* Delete data series with `> DROP SERIES FROM /.*/`
 
 ```
 > USE <database>
