@@ -185,6 +185,7 @@ autogen 0s       168h0m0s           1        true
 
 * Create Retention Policy `> CREATE RETENTION POLICY <retention_policy_name> ON <database_name> DURATION <duration> REPLICATION <n>`
 
+```
 <duration> 
 Units	Meaning
 ns	nanoseconds (1 billionth of a second)
@@ -195,7 +196,7 @@ m	minute
 h	hour
 d	day
 w	week
-
+```
  
 
 
